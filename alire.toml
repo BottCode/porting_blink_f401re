@@ -1,0 +1,14 @@
+name = "porting_blink_f401re"
+description = ""
+version = "0.1.0-dev"
+
+authors = ["BottCode"]
+maintainers = ["BottCode <example@example.com>"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = ""
+tags = []
+
+executables = ["porting_blink_f401re"]
+
+[[depends-on]]
+gnat_arm_elf = "^15.2.1"

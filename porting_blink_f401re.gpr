@@ -1,0 +1,32 @@
+with "config/porting_blink_f401re_config.gpr";
+project Porting_Blink_F401re is
+
+   for Source_Dirs use ("src/", "config/");
+   for Object_Dir use "obj/" & Porting_Blink_F401re_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   for Exec_Dir use "bin";
+   for Main use ("porting_blink_f401re.adb");
+
+   -- Add these two lines to your .gpr file
+   for Target use "arm-eabi";
+   for Runtime ("Ada") use "embedded-nucleo_f401re";
+
+   package Compiler is
+      for Default_Switches ("Ada") use Porting_Blink_F401re_Config.Ada_Compiler_Switches;
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es"); --  Symbolic traceback
+   end Binder;
+
+   package Install is
+      for Artifacts (".") use ("share");
+   end Install;
+
+   package Ide is
+      for Program_Host use "localhost:4242";
+      for Communication_Protocol use "remote";
+      for Connection_Tool use "st-util";
+   end Ide;
+
+end Porting_Blink_F401re;
